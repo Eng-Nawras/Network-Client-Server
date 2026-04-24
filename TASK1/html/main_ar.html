@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>ENCS3320 - خادم الويب لشبكات الحاسوب</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #1a1a1a; /* Dark Black */
+            --secondary-bg: #2b2b2b; /* Slightly Lighter Black */
+            --accent-orange: #FF8C00; /* Dark Orange */
+            --light-orange: #FFA500; /* Bright Orange */
+            --text-light: #f0f0f0;
+            --text-dark: #333;
+            --border-dark: #444;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--primary-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            background-color: var(--secondary-bg);
+            padding: 2.5rem 0;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border-bottom: 3px solid var(--accent-orange);
+        }
+
+        header h1 {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            font-size: 3.2rem;
+            color: blue;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        section {
+            padding: 50px 5%;
+            margin: 30px auto;
+            max-width: 1200px;
+            background-color: var(--secondary-bg);
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-dark);
+        }
+
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--accent-orange);
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--light-orange);
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--light-orange);
+            font-size: 1.8rem;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            border-bottom: 1px dotted var(--border-dark);
+            padding-bottom: 5px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+
+        /* Team Section */
+        .team-section {
+            text-align: center;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .team-member-card {
+            background-color: var(--primary-bg);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            border: 1px solid var(--border-dark);
+        }
+
+        .team-member-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            border-color: var(--accent-orange);
+        }
+
+        .student-img {
+            width: 150px; /* Larger image size */
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--accent-orange);
+            margin-bottom: 20px;
+            transition: border-color 0.3s ease;
+        }
+
+        .team-member-card:hover .student-img {
+            border-color: var(--light-orange);
+        }
+
+        .team-member-card h3 {
+            color: var(--light-orange);
+            margin-top: 15px;
+            margin-bottom: 10px;
+            font-size: 1.7rem;
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .team-member-card p {
+            font-size: 1rem;
+            margin-bottom: 8px;
+            color: var(--text-light);
+        }
+        .team-member-card p strong {
+            color: var(--light-orange);
+        }
+
+        /* Descriptions Section */
+        .descriptions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .student-desc {
+            background-color: var(--primary-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-dark);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .student-desc:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .student-desc h3 {
+            color: var(--light-orange);
+            margin-top: 0;
+            font-size: 1.9rem;
+            text-transform: capitalize;
+            border-bottom: 1px solid var(--border-dark);
+            padding-bottom: 10px;
+        }
+
+        /* Networking Topic Section */
+        .networking-topic p {
+            text-align: justify;
+            margin-bottom: 30px;
+        }
+
+        .network-img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 40px auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+            border: 2px solid var(--accent-orange);
+        }
+
+        .networking-topic ul, .networking-topic ol {
+            list-style-position: outside;
+            padding-right: 25px; /* Changed to padding-right for RTL */
+            margin-right: 0; /* Changed to margin-right for RTL */
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+
+        .networking-topic li {
+            margin-bottom: 10px;
+        }
+
+        .networking-topic ul li::before {
+            content: "➤"; /* Custom bullet */
+            color: var(--light-orange);
+            font-weight: bold;
+            display: inline-block;
+            width: 1.5em;
+            margin-right: -1.5em; /* Changed to margin-right for RTL */
+        }
+
+        /* Links Section */
+        .links {
+            text-align: center;
+        }
+
+        .links a {
+            display: inline-block;
+            background-color: var(--accent-orange);
+            color: var(--primary-bg); /* Text is dark on orange background */
+            padding: 15px 30px;
+            margin: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--light-orange);
+        }
+
+        .links a:hover {
+            background-color: var(--light-orange);
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+            color: var(--primary-bg);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5rem;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+            .team-grid, .descriptions {
+                grid-template-columns: 1fr; /* Stack columns on small screens */
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            h2 {
+                font-size: 1.8rem;
+            }
+            section {
+                padding: 30px 4%;
+                margin: 15px auto;
+            }
+            .links a {
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+    <h1>مرحباً بكم في خادم الويب ENCS3320 - شبكات الحاسوب</h1>
+</header>
+
+    <section class="team-section">
+        <h2>فريقنا</h2>
+        <div class="team-grid">
+            <div class="team-member-card">
+                <img src="/imgs/img.png" alt="الطالب نورس يعقوب" class="student-img">
+                <h3>نوارس يعقوب</h3>
+                <p><strong>الرقم الجامعي:</strong> 1221904</p>
+                <p><strong>الهوايات:</strong> هندسة الحاسوب، الدبكة</p>
+                <p><strong>الساعات المعتمدة:</strong> 108</p>
+            </div>
+            <div class="team-member-card">
+                <img src="/imgs/img_2.png" alt="الطالب محمد أبو التين" class="student-img">
+                <h3>محمد أبو التين</h3>
+                <p><strong>الرقم الجامعي:</strong> 1221473</p>
+                <p><strong>الهوايات:</strong> الموسيقى، هندسة الحاسوب</p>
+                <p><strong>الساعات المعتمدة:</strong> 105</p>
+            </div>
+            <div class="team-member-card">
+                <img src="/imgs/img_3.png" alt="الطالب أحمد حمزة" class="student-img">
+                <h3>أحمد حمزة</h3>
+                <p><strong>الرقم الجامعي:</strong> 1210381</p>
+                <p><strong>الهوايات:</strong> الرسم، البرمجة</p>
+                <p><strong>الساعات المعتمدة:</strong> 102</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="descriptions">
+        <h2>حول أعضاء فريقنا</h2>
+        <div class="student-desc">
+            <h3>نورس يعقوب</h3>
+            <p>ماهر في البرمجة بلغة بايثون وجافا. الدبكة هي أفضل تدريب لي. الأسود هو لوني المفضل. أتمنى أن أصبح مهندساً عظيماً وأفعل ما أريد.</p>
+        </div>
+        <div class="student-desc">
+            <h3>محمد أبو التين</h3>
+            <p>أنا طالب هندسة حاسوب، شغوف بالتكنولوجيا، حل المشكلات، البرمجة، الابتكار، العمل الجماعي، الإبداع، والتعلم المستمر.</p>
+        </div>
+        <div class="student-desc">
+            <h3>أحمد حمزة</h3>
+            <p>طالب علم حاسوب، طموح ومبدع، شغوف بالبرمجة، الرسم، التكنولوجيا، حل المشكلات، التعلم المستمر، وتحقيق النجاح المستقبلي.</p>
+        </div>
+    </section>
+
+    <section class="networking-topic">
+        <h2>مقدمة في شبكات الحاسوب</h2>
+        <p>شبكة الحاسوب هي مجموعة من أجهزة الحاسوب التي تتبادل الموارد الموجودة أو التي توفرها عقد الشبكة. تستخدم أجهزة الحاسوب بروتوكولات اتصال مشتركة عبر وصلات رقمية للتواصل مع بعضها البعض. فهم أساسيات الشبكات أمر بالغ الأهمية في عالمنا المترابط اليوم.</p>
+
+        <img src="/imgs/img_1.png" alt="رسم بياني مفصل للشبكة" class="network-img">
+
+        <h3>أنواع الشبكات:</h3>
+        <ol>
+            <li>شبكة المنطقة المحلية (LAN): تربط الأجهزة في منطقة محدودة مثل المنزل أو المكتب.</li>
+            <li>شبكة المنطقة الواسعة (WAN): تمتد على مساحة جغرافية كبيرة، مثل الإنترنت.</li>
+            <li>شبكة المنطقة الحضرية (MAN): تغطي مدينة أو حرم جامعي كبير.</li>
+            <li>شبكة المنطقة الشخصية (PAN): تربط الأجهزة على مسافة قصيرة، عادة للاستخدام الشخصي.</li>
+        </ol>
+
+        <h3>بروتوكولات الشبكة الرئيسية:</h3>
+        <ul>
+            <li>TCP/IP (بروتوكول التحكم بالنقل/بروتوكول الإنترنت): البروتوكولات الأساسية للإنترنت.</li>
+            <li>HTTP/HTTPS (بروتوكول نقل النص التشعبي/الآمن): يستخدم لنقل صفحات الويب.</li>
+            <li>FTP (بروتوكول نقل الملفات): يستخدم لنقل الملفات بين أجهزة الحاسوب.</li>
+            <li>DNS (نظام أسماء النطاقات): يترجم أسماء النطاقات المقروءة بشرياً إلى عناوين IP.</li>
+        </ul>
+    </section>
+
+   <section class="links">
+    <h2>موارد مفيدة</h2>
+    <a href="https://www.pearson.com/store/p/computer-networking-a-top-down-approach/P100001672259" target="_blank">موقع الكتاب الدراسي</a>
+    <a href="https://www.birzeit.edu" target="_blank">موقع جامعة بيرزيت</a>
+    <!-- أضف رابط صفحة طلب الملف المحلي الفعلي هنا -->
+    <a href="/T028_1221904_ar.html">صفحة طلب ملف محلي (عربي)</a> <!-- مثال، استخدم رقم فريقك ورقمك الجامعي الفعلي -->
+    <a href="/404_ar.html">اختبار صفحة 404 (عربي)</a>
+    <a href="/403_ar.html">اختبار صفحة 403 (عربي)</a>
+</section>
+</body>
+</html>
