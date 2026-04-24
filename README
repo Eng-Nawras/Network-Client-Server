@@ -1,0 +1,31 @@
+# 🌐 Network Client-Server Project
+
+## 📌 Overview
+This project implements a client-server networking application using socket programming.  
+It demonstrates communication between two systems over a network, where the server receives requests from the client and sends responses back.
+
+---
+
+## 🧠 Features
+- Client-server communication
+- Socket programming implementation
+- Sending and receiving messages
+- Command-line based interaction
+- Practical networking concepts
+
+---
+
+## ⚙️ Technologies Used
+- C Programming Language
+- Linux / Ubuntu
+- Socket Programming
+- TCP/IP Networking
+- GCC Compiler
+
+---
+
+## ▶️ How to Run
+
+### 1. Compile the server
+```bash
+gcc server.c -o server
